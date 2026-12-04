@@ -1,0 +1,88 @@
+# Multi-Watch for SDR#
+
+A plugin for SDR# that watches several frequencies at once on the spectrum and waterfall SDR# already shows, and moves the VFO to the one that has a transmission. It works with any SDR# source whose displayed band contains the watched frequencies (Airspy, RTL-SDR, SDRplay, SpyServer).
+
+Binary release only: the source code is not published.
+
+This is an independent third-party plugin for SDR#. It is not made, certified or endorsed by Airspy.
+
+## Screenshots
+
+Illustrations (mock-ups) of the windows; the real windows follow the SDR# theme.
+
+![The plugin window](docs/images/panel.png)
+
+![The status window](docs/images/status.png)
+
+## How it works
+
+- Every 100 ms the plugin reads the spectrum SDR# displays (`GetSpectrumSnapshot`, the same data as the waterfall, 4096 points across the usable band).
+- The noise floor is the median level of that spectrum. For each watched frequency the plugin takes the highest point within ±6.25 kHz (a 12.5 kHz channel) and compares it with the noise floor. A frequency whose level is at least **Detection Threshold** dB above the noise floor has a signal.
+- The VFO moves to the first frequency with a signal and **stays there while it has a signal**. When the signal on it ends, the plugin waits **Hold Time**; if the frequency is still silent and another one has a signal, the VFO moves to the strongest of those. If none has a signal, the VFO stays where it is.
+- Only the frequencies inside the displayed band can be watched. One outside it is shown as "Out of band".
+- Only the signal level is detected. The plugin does not look at the mode, the modulation or the content of the transmission.
+
+## Groups
+
+| Group | Frequencies |
+|---|---|
+| **VHF**, **UHF**, **Airband** | 7 frequencies you type in for each of VHF, UHF and Airband (MHz, 5 decimals), each with a tick. **Current** copies the current VFO frequency into the box. The small **S** button left of the box (select) tunes the VFO to that frequency now, and the plugin stays on it while it has a signal, even if another frequency had a signal first. Airband is the aviation band (118 to 137 MHz, AM); selecting the Airband group switches SDR# to AM, selecting any other group switches it to NFM (change it by hand if you need another mode). The **i** button opens a window with the band limits and the meaning of Out of band. The UHF group takes over the frequencies saved by the old Manual group. |
+| **PMR446** | The 16 PMR446 channels, 446.00625 to 446.19375 MHz in 12.5 kHz steps (channel 9 is 446.10625 MHz). Each channel has a tick, all ticked by default. |
+| **FRS/GMRS** | The 22 FRS / GMRS channels (12.5 kHz FM): channels 1 to 7 are 462.5625 to 462.7125 MHz in 25 kHz steps, channels 8 to 14 are 467.5625 to 467.7125 MHz in 25 kHz steps, channels 15 to 22 are 462.5500 to 462.7250 MHz in 25 kHz steps. Each channel has a tick; at the first start channels 1 to 7 and 15 to 22 are ticked. Channels 8 to 14 are about 5 MHz away from the others, so they only fit in the same spectrum when it is that wide (otherwise their state is **Out of band**). |
+| **CB** | The 40 European CB channels, 26.965 to 27.405 MHz, 10 kHz apart (the channels 23, 24 and 25 are not in frequency order: 27.255, 27.235 and 27.245 MHz; channel 22 is 27.225 MHz). Each channel has a tick; at the first start only channels 9, 19 and 22 are ticked. The signal is searched within ±5 kHz of the channel, not ±6.25 kHz, because the channels are only 10 kHz apart. |
+
+**Warning (PMR446 and CB):** many ticked channels, especially in the CB group (40 channels), can make SDR# lag. Tick only the channels you need; the button with a crossed square unticks all of them, and only channels 9, 19 and 22 are ticked at the first start of CB.
+
+Only the selected group is watched. Selecting a group puts the VFO on the first ticked frequency and centres the spectrum: in VHF, UHF and Airband on the **median** of the ticked frequencies **by value**, not by the order they were typed in (with two, the higher; with three, the middle one; with four, the upper of the two middle ones; with five, the third), in PMR446 and CB on the middle of the lowest and the highest (with PMR446 and all channels ticked, 446.100 MHz). A frequency far from the centre may fall out of the displayed band. Nothing moves when no frequency is ticked or the source cannot be tuned.
+
+## Windows
+
+- **Mouse wheel:** when the plugin window or the status window has a vertical scroll bar, the wheel over it scrolls it, without selecting the bar first. Over a slider or a frequency box the wheel keeps changing that control.
+- **Plugin window:** Main menu → Plugins → `Navigation : Multi-Watch`. It holds **Enabled**, **Force Free Tuning**, the group, the two settings, the frequencies, and a button that shows or hides the status window.
+- **Multi-Watch Listening** status window (the button with the bars icon): **Listening** shows the frequency the VFO is on (in the PMR446 and CB groups: `Ch n - frequency`). Below it, one line per ticked frequency of the group with its state and its level in dB above the noise floor:
+  - **SIGNAL**: has a signal (the line is bold; these lines are listed first, the one being listened to at the top, marked with `>`);
+  - **Idle**: no signal;
+  - **Out of band**: the frequency is outside the displayed band;
+  - **Off**, **No frequency**: not ticked, or 0 MHz.
+
+  The window scrolls vertically when it is too small for the list.
+
+## DMR Decoder
+
+Multi-Watch does not switch SDR#'s mode for DMR: the [DMR Decoder](https://github.com/ms74ro/Advanced-DMR-Decoder-for-SDRSharp) plugin decodes a DMR signal on the listened frequency by itself and has its own settings for the audio (for example **Voice in NFM** and **Mute DMR Idle in NFM**). Multi-Watch only reads whether that plugin is installed and enabled, and the status window shows a line when it is not (not for the CB and Airband groups, which the DMR Decoder does not decode): "DMR Decoder plugin not installed", "DMR Decoder is not enabled" or "DMR Decoder cannot be read". Nothing is shown while it is installed and enabled.
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| **Enabled** | Starts or stops watching. |
+| **Force Free Tuning** | On by default. While Multi-Watch is enabled, keeps SDR#'s tuning style on Free, and restores the previous style when Multi-Watch is disabled or this is unticked. In Center style every tuning moves the centre of the spectrum, so the watched frequencies leave the band the plugin reads. Only a style this plugin changed is restored. |
+| **Group** | The frequencies to watch (see above). |
+| **Detection Threshold** | 3 to 30 dB above the noise floor, default 9 dB. Lower is more sensitive but noise may trigger it. The reset button (circular arrow, in the column of the **Current** buttons) restores this and Hold Time to their defaults. |
+| **Hold Time** | 100 to 5000 ms, default 1500 ms. How long the listened frequency may be silent before the VFO moves to another one. |
+| **Freq 1 to 7 (MHz)** | The frequencies of the VHF, UHF or Airband group, with a tick each. |
+| **Ch 1 to 16 / 40** | The PMR446 or CB channels, with a tick each. The button with a crossed square, right of the status window button, unticks all of them (it is shown in these two groups only). |
+
+The settings are saved in `SDRSharp.config` under `plugin.multiwatch.*` when SDR# closes.
+
+## Verification status
+
+- **Built and loaded:** the plugin builds without warnings and SDR# loads it without errors (`PluginError.log` and `crash.txt` absent).
+- **Verified in SDR#, Manual group:** on a live signal (70 cm band) two of four watched frequencies showed SIGNAL (68.7 dB and 31.8 dB), the others Idle (about 4 dB); the VFO stayed on the first frequency detected while the second also had a signal.
+- **Not yet verified:**
+  - the PMR446 group and the recentring when a group is selected (it relies on `ResetFrequency` placing both the VFO and the centre, and on the source reporting that it can be tuned);
+  - **Force Free Tuning** and the restoring of the previous style;
+  - the hold and the move to another frequency when the listened one goes silent;
+  - the position mapping of the spectrum snapshot to frequency: the plugin assumes the 4096 points span the displayed band centred on the centre frequency;
+  - the bold, sorted list and the scrolling of the status window.
+- The two sliders that were missing before 1.3.0 are displayed now (seen in a screenshot).
+
+## Installation
+
+1. Close SDR#.
+2. Copy the folder `ms74ro.MultiWatch` of the archive into the `Plugins` folder of your SDR# installation. SDR# loads every `*.dll` in `Plugins` and its subfolders. The folder holds the plugin (`SDRSharp.MultiWatch.dll`) and this README.
+3. Start SDR#. The plugin is in the **Plugins** sub-menu of SDR#, listed as `Navigation : Multi-Watch`.
+
+## Legal notice
+
+Listening to radio communications may be regulated. Check the rules that apply where you live. This plugin is provided "as is", without warranty of any kind. You use it at your own risk and are responsible for following the laws that apply where you live. The author is not responsible for how it is used, including any illegal use, or for any damage or loss that results from using it.
