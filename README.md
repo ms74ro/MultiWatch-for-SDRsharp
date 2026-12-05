@@ -8,11 +8,15 @@ This is an independent third-party plugin for SDR#. It is not made, certified or
 
 ## Screenshots
 
-Illustrations (mock-ups) of the windows; the real windows follow the SDR# theme.
+The plugin's own windows, drawn by the plugin itself with sample data (no live signal). In SDR# they follow the SDR# theme. The version number at the top right of the plugin window is a link to this project's page.
 
-![The plugin window](docs/images/panel.png)
+![The plugin window, PMR446 group](docs/images/panel-pmr.png)
 
-![The status window](docs/images/status.png)
+![The Multi-Watch Listening window: the detected frequencies are green](docs/images/listening.png)
+
+![The plugin window, Airband group](docs/images/panel-airband.png)
+
+![The Airband info window](docs/images/info-airband.png)
 
 ## How it works
 
