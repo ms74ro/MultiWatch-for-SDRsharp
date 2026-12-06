@@ -2,6 +2,10 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.21.0
+
+- New **Auto watch (experimental)** tick box (off by default; VHF, UHF and Airband groups, independent for each): instead of the seven typed frequencies, any signal found in an interval is watched (up to the seven strongest) and the strongest is listened to. Ticking takes the interval from the spectrum SDR# shows; it can be adjusted in the **Interval (MHz)** boxes, one interval per group (on Airband it stays inside 118 - 137 MHz). When the interval is changed or the group selected, the spectrum and the VFO go to the middle of the interval (if it is wider than the spectrum, the spectrum starts at its lower end). Frequencies are rounded to 25 kHz (Airband) or 6.25 kHz (VHF, UHF), and the seven frequency boxes are disabled while it is ticked.
+
 ## 1.20.0
 
 - New **Check for Updates** tick box (off by default): once a day the plugin asks GitHub for the newest release and, when there is a newer one, shows "(vX available)" next to the version, which then links to the download page. Nothing is downloaded or installed.
