@@ -2,6 +2,8 @@
 
 A plugin for SDR# that watches several frequencies at once on the spectrum and waterfall SDR# already shows, and moves the VFO to the one that has a transmission. It works with any SDR# source whose displayed band contains the watched frequencies (Airspy, RTL-SDR, SDRplay, SpyServer).
 
+This is an independent third-party plugin for SDR#. It is not made, certified or endorsed by Airspy.
+
 Romanian version: [README.ro.md](README.ro.md).
 
 ## Screenshots
