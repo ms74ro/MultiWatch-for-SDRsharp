@@ -2,13 +2,11 @@
 
 A plugin for SDR# that watches several frequencies at once on the spectrum and waterfall SDR# already shows, and moves the VFO to the one that has a transmission. It works with any SDR# source whose displayed band contains the watched frequencies (Airspy, RTL-SDR, SDRplay, SpyServer).
 
-Binary release only: the source code is not published.
-
-This is an independent third-party plugin for SDR#. It is not made, certified or endorsed by Airspy.
+Romanian version: [README.ro.md](README.ro.md).
 
 ## Screenshots
 
-The plugin's own windows, drawn by the plugin itself with sample data (no live signal). In SDR# they follow the SDR# theme. The version number at the top right of the plugin window is a link to this project's page.
+The plugin's own windows, drawn by the plugin itself with sample data (no live signal). In SDR# they follow the SDR# theme. The version number at the bottom right of the plugin window is a link to this project's page.
 
 ![The plugin window, PMR446 group](docs/images/panel-pmr.png)
 
@@ -53,7 +51,7 @@ Only the selected group is watched. Selecting a group puts the VFO on the first 
 
 ## DMR Decoder
 
-Multi-Watch does not switch SDR#'s mode for DMR: the [DMR Decoder](https://github.com/ms74ro/Advanced-DMR-Decoder-for-SDRSharp) plugin decodes a DMR signal on the listened frequency by itself and has its own settings for the audio (for example **Voice in NFM** and **Mute DMR Idle in NFM**). Multi-Watch only reads whether that plugin is installed and enabled, and the status window shows a line when it is not (not for the CB and Airband groups, which the DMR Decoder does not decode): "DMR Decoder plugin not installed", "DMR Decoder is not enabled" or "DMR Decoder cannot be read". Nothing is shown while it is installed and enabled.
+Multi-Watch does not switch SDR#'s mode for DMR: the [DMR Decoder](../DMR/README.md) plugin decodes a DMR signal on the listened frequency by itself and has its own settings for the audio (for example **Voice in NFM** and **Mute DMR Idle in NFM**). Multi-Watch only reads whether that plugin is installed and enabled, and the status window shows a line when it is not (not for the CB and Airband groups, which the DMR Decoder does not decode): "DMR Decoder plugin not installed", "DMR Decoder is not enabled" or "DMR Decoder cannot be read". Nothing is shown while it is installed and enabled.
 
 ## Settings
 
@@ -63,6 +61,7 @@ Multi-Watch does not switch SDR#'s mode for DMR: the [DMR Decoder](https://githu
 | **Force Free Tuning** | On by default. While Multi-Watch is enabled, keeps SDR#'s tuning style on Free, and restores the previous style when Multi-Watch is disabled or this is unticked. In Center style every tuning moves the centre of the spectrum, so the watched frequencies leave the band the plugin reads. Only a style this plugin changed is restored. |
 | **Group** | The frequencies to watch (see above). |
 | **Detection Threshold** | 3 to 30 dB above the noise floor, default 9 dB. Lower is more sensitive but noise may trigger it. The reset button (circular arrow, in the column of the **Current** buttons) restores this and Hold Time to their defaults. |
+| **Freq. Manager** | The Frequency Manager group to select when this Multi-Watch group is selected. The list is the Group box of SDR#'s Frequency Manager (read again each time it is opened); **(no change)**, the default, leaves the Frequency Manager as it is. Each Multi-Watch group keeps its own choice, saved under `plugin.multiwatch.frequencyManagerGroup.*`. If **Show on spectrum** is ticked in the Frequency Manager, Multi-Watch ticks it off and on again after the group change, so the entries on the spectrum follow the group. It stays unused (**Frequency Manager not found**) if the Frequency Manager cannot be found in SDR#. |
 | **Hold Time** | 100 to 5000 ms, default 1500 ms. How long the listened frequency may be silent before the VFO moves to another one. |
 | **Freq 1 to 7 (MHz)** | The frequencies of the VHF, UHF or Airband group, with a tick each. |
 | **Ch 1 to 16 / 40** | The PMR446 or CB channels, with a tick each. The button with a crossed square, right of the status window button, unticks all of them (it is shown in these two groups only). |
@@ -81,11 +80,13 @@ The settings are saved in `SDRSharp.config` under `plugin.multiwatch.*` when SDR
   - the bold, sorted list and the scrolling of the status window.
 - The two sliders that were missing before 1.3.0 are displayed now (seen in a screenshot).
 
-## Installation
+## Building
 
-1. Close SDR#.
-2. Copy the folder `ms74ro.MultiWatch` of the archive into the `Plugins` folder of your SDR# installation. SDR# loads every `*.dll` in `Plugins` and its subfolders. The folder holds the plugin (`SDRSharp.MultiWatch.dll`) and this README.
-3. Start SDR#. The plugin is in the **Plugins** sub-menu of SDR#, listed as `Navigation : Multi-Watch`.
+1. Install the **.NET 10 SDK (x64)**. `dotnet --list-sdks` must show a `10.x` line.
+2. **SDR# test install:** extract https://airspy.com/downloads/sdrsharp-x64-next.zip into `sdrsharp\` in this folder.
+3. In the `MultiWatch` folder run `dotnet build -c Release`. The build deploys the plugin to `sdrsharp\Plugins\SDRSharp.MultiWatch\`.
+
+To install it into another SDR#, close SDR# and copy `SDRSharp.MultiWatch.dll` from `bin\Release\net10.0-windows\` into a new folder such as `Plugins\SDRSharp.MultiWatch\` in that installation. The `.pdb` and `.deps.json` files next to it are not needed to run the plugin (the `.pdb` holds debug symbols and gives line numbers in error traces).
 
 ## Legal notice
 
