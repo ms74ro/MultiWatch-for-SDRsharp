@@ -2,6 +2,12 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.20.0
+
+- New **Check for Updates** tick box (off by default): once a day the plugin asks GitHub for the newest release and, when there is a newer one, shows "(vX available)" next to the version, which then links to the download page. Nothing is downloaded or installed.
+- If the **CTCSS DCS Squelch** plugin is installed and enabled, the tone or code it detects on the listened frequency (for example `CTCSS 88.5` or `DCS D023N`) is written after that frequency in the **Multi-Watch Listening** window.
+- When SDR# starts with the plugin enabled, the Frequency Manager group chosen for the current group is selected by itself.
+- The README is also available in Romanian (`README.ro.md`).
 ## 1.19.0
 
 - New **Freq. Manager** list above the bottom buttons: the Frequency Manager group to select when the Multi-Watch group is selected. The list is the Group box of the Frequency Manager; **(no change)** is the default, and there is one choice per Multi-Watch group.

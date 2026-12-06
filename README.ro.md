@@ -1,0 +1,100 @@
+# Multi-Watch pentru SDR#
+
+Plugin pentru SDR# care urmărește mai multe frecvențe deodată pe spectrul și waterfall-ul pe care SDR# le afișează deja și mută VFO-ul pe cea care are transmisie. Funcționează cu orice sursă SDR# a cărei bandă afișată conține frecvențele urmărite (Airspy, RTL-SDR, SDRplay, SpyServer).
+
+Este un plugin terț independent pentru SDR#. Nu este creat, certificat sau recomandat de Airspy.
+
+Versiunea în engleză: [README.md](README.md).
+
+## Capturi de ecran
+
+Ferestrele pluginului, desenate de plugin însuși cu date de exemplu (fără semnal real). În SDR# urmează tema SDR#. Numărul versiunii din dreapta jos a ferestrei pluginului e un link către pagina proiectului.
+
+![Fereastra pluginului, grupul PMR446](docs/images/panel-pmr.png)
+
+![Fereastra Multi-Watch Listening: frecvențele detectate sunt verzi](docs/images/listening.png)
+
+![Fereastra pluginului, grupul Airband](docs/images/panel-airband.png)
+
+![Fereastra de informații Airband](docs/images/info-airband.png)
+
+## Cum funcționează
+
+- La fiecare 100 ms pluginul citește spectrul afișat de SDR# (`GetSpectrumSnapshot`, aceleași date ca waterfall-ul, 4096 de puncte pe banda utilizabilă).
+- Zgomotul de fond este nivelul median al acelui spectru. Pentru fiecare frecvență urmărită, pluginul ia cel mai înalt punct pe ±6,25 kHz (un canal de 12,5 kHz) și îl compară cu zgomotul. O frecvență al cărei nivel e cu cel puțin **Detection Threshold** dB peste zgomot are semnal.
+- VFO-ul merge pe prima frecvență cu semnal și **rămâne acolo cât are semnal**. Când semnalul de pe ea se termină, pluginul așteaptă **Hold Time**; dacă frecvența e tot liniștită și alta are semnal, VFO-ul trece pe cea mai puternică dintre ele. Dacă niciuna nu are semnal, VFO-ul rămâne unde e.
+- Se pot urmări doar frecvențele din banda afișată. Una din afara ei apare ca „Out of band".
+- Se detectează doar nivelul semnalului. Pluginul nu se uită la mod, modulație sau conținutul transmisiei.
+
+## Grupuri
+
+| Grup | Frecvențe |
+|---|---|
+| **VHF**, **UHF**, **Airband** | Câte 7 frecvențe introduse de tine pentru fiecare din VHF, UHF și Airband (MHz, 5 zecimale), fiecare cu bifă. **Current** copiază în casetă frecvența curentă a VFO-ului. Micul buton **S** din stânga casetei (select) duce VFO-ul pe acea frecvență, iar pluginul rămâne pe ea cât are semnal, chiar dacă alta a avut semnal prima. Airband e banda aviației (118 până la 137 MHz, AM); selectarea grupului Airband trece SDR# pe AM, selectarea oricărui alt grup îl trece pe NFM (îl schimbi manual dacă ai nevoie de alt mod). Butonul **i** deschide o fereastră cu limitele benzilor și sensul lui Out of band. Grupul UHF preia frecvențele salvate de vechiul grup Manual. |
+| **PMR446** | Cele 16 canale PMR446, de la 446,00625 la 446,19375 MHz din 12,5 în 12,5 kHz (canalul 9 e 446,10625 MHz). Fiecare canal are bifă, toate bifate implicit. |
+| **FRS/GMRS** | Cele 22 de canale FRS / GMRS (FM, 12,5 kHz): canalele 1 până la 7 sunt de la 462,5625 la 462,7125 MHz din 25 în 25 kHz, canalele 8 până la 14 de la 467,5625 la 467,7125 MHz din 25 în 25 kHz, canalele 15 până la 22 de la 462,5500 la 462,7250 MHz din 25 în 25 kHz. Fiecare canal are bifă; la prima pornire sunt bifate canalele 1 până la 7 și 15 până la 22. Canalele 8 până la 14 sunt la circa 5 MHz de celelalte, deci încap în același spectru doar când el e atât de lat (altfel starea lor e **Out of band**). |
+| **CB** | Cele 40 de canale CB europene, de la 26,965 la 27,405 MHz, din 10 în 10 kHz (canalele 23, 24 și 25 nu sunt în ordinea frecvenței: 27,255, 27,235 și 27,245 MHz; canalul 22 e 27,225 MHz). Fiecare canal are bifă; la prima pornire sunt bifate doar canalele 9, 19 și 22. Semnalul se caută pe ±5 kHz în jurul canalului, nu ±6,25 kHz, pentru că canalele sunt la doar 10 kHz distanță. |
+
+**Avertisment (PMR446 și CB):** multe canale bifate, mai ales în grupul CB (40 de canale), pot produce lag în SDR#. Bifează doar canalele de care ai nevoie; butonul cu pătrat tăiat le debifează pe toate, iar la prima pornire a CB sunt bifate doar canalele 9, 19 și 22.
+
+Se urmărește doar grupul selectat. Selectarea unui grup pune VFO-ul pe prima frecvență bifată și centrează spectrul: la VHF, UHF și Airband pe **mediana** frecvențelor bifate **după valoare**, nu după ordinea în care au fost introduse (cu două, cea mai mare; cu trei, cea din mijloc; cu patru, cea mai mare din cele două din mijloc; cu cinci, a treia), la PMR446 și CB pe mijlocul dintre cea mai mică și cea mai mare (la PMR446 cu toate canalele bifate, 446,100 MHz). O frecvență departe de centru poate ieși din banda afișată. Nu se mișcă nimic dacă nicio frecvență nu e bifată sau sursa nu poate fi tunată.
+
+## Ferestre
+
+- **Rotița mouse-ului:** când fereastra pluginului sau cea de status are bară de scroll verticală, rotița deasupra ei o derulează, fără să selectezi întâi bara. Deasupra unui slider sau a unei casete de frecvență rotița continuă să schimbe acel control.
+- **Fereastra pluginului:** meniul principal → Plugins → `Navigation : Multi-Watch`. Conține **Enabled**, **Force Free Tuning**, grupul, cele două reglaje, frecvențele și un buton care arată sau ascunde fereastra de status.
+- Fereastra de status **Multi-Watch Listening** (butonul cu iconița cu bare): **Listening** arată frecvența pe care e VFO-ul (la PMR446 și CB: `Ch n - frecvență`). Dedesubt, câte un rând pentru fiecare frecvență bifată din grup, cu starea și nivelul în dB peste zgomot:
+  - **SIGNAL**: are semnal (rândul e bold; aceste rânduri sunt primele în listă, cel ascultat în fruntea ei, marcat cu `>`);
+  - **Idle**: fără semnal;
+  - **Out of band**: frecvența e în afara benzii afișate;
+  - **Off**, **No frequency**: nebifată sau 0 MHz.
+
+  Fereastra are scroll vertical când e prea mică pentru listă.
+
+## DMR Decoder
+
+Multi-Watch nu schimbă modul SDR# pentru DMR: pluginul [DMR Decoder](https://github.com/ms74ro/Advanced-DMR-Decoder-for-SDRSharp) decodează singur un semnal DMR pe frecvența ascultată și are setările lui pentru audio (de exemplu **Voice in NFM** și **Mute DMR Idle in NFM**). Multi-Watch doar citește dacă acel plugin e instalat și activat, iar fereastra de status arată o linie când nu e (nu la grupurile CB și Airband, pe care DMR Decoder nu le decodează): „DMR Decoder plugin not installed", „DMR Decoder is not enabled" sau „DMR Decoder cannot be read". Nu se arată nimic cât e instalat și activat.
+
+## CTCSS DCS Squelch
+
+Când pluginul [CTCSS DCS Squelch](https://github.com/ms74ro/CTCSSDCS-for-SDRsharp) e instalat și activat, tonul sau codul pe care îl detectează pe frecvența ascultată se scrie după acea frecvență în fereastra de status cât ține semnalul, de exemplu `CTCSS 88.5` sau `DCS D023N`. Multi-Watch doar citește ce a detectat acel plugin după ce VFO-ul a ajuns pe frecvență; nu se arată nimic când pluginul lipsește sau nu e activat, sau când n-a detectat nimic. Doar frecvența ascultată îl arată: VFO-ul e acordat pe ea, iar pluginul detectează numai pe semnalul acordat.
+
+## Reglaje
+
+| Reglaj | Ce face |
+|---|---|
+| **Enabled** | Pornește sau oprește urmărirea. |
+| **Force Free Tuning** | Bifat implicit. Cât Multi-Watch e activ, ține stilul de tuning al SDR# pe Free și restaurează stilul anterior când Multi-Watch e dezactivat sau bifa e scoasă. În stilul Center, orice tuning mută centrul spectrului, deci frecvențele urmărite ies din banda citită de plugin. Se restaurează doar un stil schimbat de acest plugin. |
+| **Group** | Frecvențele urmărite (vezi mai sus). |
+| **Detection Threshold** | 3 până la 30 dB peste zgomot, implicit 9 dB. Mai jos = mai sensibil, dar zgomotul poate declanșa detecția. Butonul de reset (săgeată circulară, în coloana butoanelor **Current**) readuce acest reglaj și Hold Time la valorile implicite. |
+| **Freq. Manager** | Grupul din Frequency Manager care se selectează când se selectează acest grup Multi-Watch. Lista e caseta Group a Frequency Manager din SDR# (citită din nou la fiecare deschidere); **(no change)**, implicit, lasă Frequency Manager așa cum e. Fiecare grup Multi-Watch își ține alegerea lui, salvată sub `plugin.multiwatch.frequencyManagerGroup.*`. Dacă **Show on spectrum** e bifat în Frequency Manager, Multi-Watch îl debifează și îl bifează la loc după schimbarea grupului, ca intrările de pe spectru să urmeze grupul. Rămâne nefolosită (**Frequency Manager not found**) dacă Frequency Manager nu se găsește în SDR#. Când SDR# pornește cu pluginul activ, grupul ales pentru grupul Multi-Watch curent se selectează singur în Frequency Manager (se reîncearcă până la 10 secunde cât timp Frequency Manager nu e gata). |
+| **Check for Updates** | Debifat implicit. O dată pe zi pluginul întreabă GitHub (github.com/ms74ro) care e cea mai nouă versiune și, dacă există una mai nouă, afișează „(vX available)” lângă numărul versiunii, care devine link către pagina de descărcare. Nu se descarcă și nu se instalează nimic. Verificarea trimite o cerere web de pe calculatorul tău, de aceea e debifată implicit. |
+| **Hold Time** | 100 până la 5000 ms, implicit 1500 ms. Cât poate sta liniștită frecvența ascultată înainte ca VFO-ul să treacă pe alta. |
+| **Freq 1 până la 7 (MHz)** | Frecvențele grupului VHF, UHF sau Airband, fiecare cu bifă. |
+| **Ch 1 până la 16 / 40** | Canalele PMR446 sau CB, fiecare cu bifă. Butonul cu pătrat tăiat, în dreapta butonului ferestrei de status, le debifează pe toate (se vede doar la aceste două grupuri). |
+
+Reglajele se salvează în `SDRSharp.config`, sub `plugin.multiwatch.*`, când se închide SDR#.
+
+## Stadiul verificărilor
+
+- **Compilat și încărcat:** pluginul se compilează fără avertismente și SDR# îl încarcă fără erori (`PluginError.log` și `crash.txt` lipsesc).
+- **Verificat în SDR#, grupul Manual:** pe un semnal real (banda de 70 cm), două din patru frecvențe urmărite au arătat SIGNAL (68,7 dB și 31,8 dB), celelalte Idle (circa 4 dB); VFO-ul a rămas pe prima frecvență detectată cât timp și a doua avea semnal.
+- **Neverificat încă:**
+  - grupul PMR446 și recentrarea la selectarea unui grup (depinde de `ResetFrequency`, care trebuie să pună și VFO-ul și centrul, și de sursa care trebuie să raporteze că poate fi tunată);
+  - **Force Free Tuning** și restaurarea stilului anterior;
+  - hold-ul și trecerea pe altă frecvență când cea ascultată devine liniștită;
+  - maparea punctelor snapshot-ului pe frecvență: pluginul presupune că cele 4096 de puncte acoperă banda afișată, centrată pe frecvența centrală;
+  - lista sortată cu bold și scroll-ul ferestrei de status.
+- Cele două slidere care lipseau înainte de 1.3.0 se afișează acum (văzut într-o captură).
+
+## Compilare
+
+1. Instalează **.NET 10 SDK (x64)**. `dotnet --list-sdks` trebuie să arate o linie `10.x`.
+2. **Instalarea SDR# de test:** extrage https://airspy.com/downloads/sdrsharp-x64-next.zip în `sdrsharp\` din acest folder.
+3. În folderul `MultiWatch` rulează `dotnet build -c Release`. Build-ul copiază pluginul în `sdrsharp\Plugins\SDRSharp.MultiWatch\`.
+
+Pentru a-l instala în alt SDR#, închide SDR# și copiază `SDRSharp.MultiWatch.dll` din `bin\Release\net10.0-windows\` într-un folder nou, de exemplu `Plugins\SDRSharp.MultiWatch\` din acea instalare. Fișierele `.pdb` și `.deps.json` de lângă el nu sunt necesare pentru rulare (`.pdb` conține simbolurile de depanare și dă numere de linie în erori).
+
+## Notă legală
+
+Ascultarea comunicațiilor radio poate fi reglementată. Verifică regulile care se aplică unde locuiești.
