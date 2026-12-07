@@ -76,18 +76,6 @@ Când pluginul [CTCSS DCS Squelch](https://github.com/ms74ro/CTCSSDCS-for-SDRsha
 
 Reglajele se salvează în `SDRSharp.config`, sub `plugin.multiwatch.*`, când se închide SDR#.
 
-## Stadiul verificărilor
-
-- **Compilat și încărcat:** pluginul se compilează fără avertismente și SDR# îl încarcă fără erori (`PluginError.log` și `crash.txt` lipsesc).
-- **Verificat în SDR#, grupul Manual:** pe un semnal real (banda de 70 cm), două din patru frecvențe urmărite au arătat SIGNAL (68,7 dB și 31,8 dB), celelalte Idle (circa 4 dB); VFO-ul a rămas pe prima frecvență detectată cât timp și a doua avea semnal.
-- **Neverificat încă:**
-  - grupul PMR446 și recentrarea la selectarea unui grup (depinde de `ResetFrequency`, care trebuie să pună și VFO-ul și centrul, și de sursa care trebuie să raporteze că poate fi tunată);
-  - **Force Free Tuning** și restaurarea stilului anterior;
-  - hold-ul și trecerea pe altă frecvență când cea ascultată devine liniștită;
-  - maparea punctelor snapshot-ului pe frecvență: pluginul presupune că cele 4096 de puncte acoperă banda afișată, centrată pe frecvența centrală;
-  - lista sortată cu bold și scroll-ul ferestrei de status.
-- Cele două slidere care lipseau înainte de 1.3.0 se afișează acum (văzut într-o captură).
-
 ## Instalare
 
 1. Închide SDR#.

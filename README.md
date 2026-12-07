@@ -76,18 +76,6 @@ When the [CTCSS DCS Squelch](https://github.com/ms74ro/CTCSSDCS-for-SDRsharp) pl
 
 The settings are saved in `SDRSharp.config` under `plugin.multiwatch.*` when SDR# closes.
 
-## Verification status
-
-- **Built and loaded:** the plugin builds without warnings and SDR# loads it without errors (`PluginError.log` and `crash.txt` absent).
-- **Verified in SDR#, Manual group:** on a live signal (70 cm band) two of four watched frequencies showed SIGNAL (68.7 dB and 31.8 dB), the others Idle (about 4 dB); the VFO stayed on the first frequency detected while the second also had a signal.
-- **Not yet verified:**
-  - the PMR446 group and the recentring when a group is selected (it relies on `ResetFrequency` placing both the VFO and the centre, and on the source reporting that it can be tuned);
-  - **Force Free Tuning** and the restoring of the previous style;
-  - the hold and the move to another frequency when the listened one goes silent;
-  - the position mapping of the spectrum snapshot to frequency: the plugin assumes the 4096 points span the displayed band centred on the centre frequency;
-  - the bold, sorted list and the scrolling of the status window.
-- The two sliders that were missing before 1.3.0 are displayed now (seen in a screenshot).
-
 ## Installation
 
 1. Close SDR#.
