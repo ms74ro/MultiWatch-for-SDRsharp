@@ -2,6 +2,10 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.22.0
+
+- New **Ignore** list for Auto watch (one list for each of VHF, UHF and Airband, saved): an editable box under Interval with **-** and **+** buttons. Click **+** to add the frequency SDR# is tuned to (the one selected in the spectrum, rounded to the step), or type a new one (MHz) and click **+** (or press Enter); pick one in the list (or type it) and click **-** to remove it. A signal within half a step (12.5 kHz on Airband, 3.125 kHz on VHF and UHF) of an ignored frequency is not watched. The list is disabled while Auto watch is not ticked.
+
 ## 1.21.0
 
 - New **Auto watch (experimental)** tick box (off by default; VHF, UHF and Airband groups, independent for each): instead of the seven typed frequencies, any signal found in an interval is watched (up to the seven strongest) and the strongest is listened to. Ticking takes the interval from the spectrum SDR# shows; it can be adjusted in the **Interval (MHz)** boxes, one interval per group (on Airband it stays inside 118 - 137 MHz). When the interval is changed or the group selected, the spectrum and the VFO go to the middle of the interval (if it is wider than the spectrum, the spectrum starts at its lower end). Frequencies are rounded to 25 kHz (Airband) or 6.25 kHz (VHF, UHF), and the seven frequency boxes are disabled while it is ticked.
