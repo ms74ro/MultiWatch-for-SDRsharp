@@ -2,6 +2,8 @@
 
 Plugin pentru SDR# care urmărește mai multe frecvențe deodată pe spectrul și waterfall-ul pe care SDR# le afișează deja și mută VFO-ul pe cea care are transmisie. Funcționează cu orice sursă SDR# a cărei bandă afișată conține frecvențele urmărite (Airspy, RTL-SDR, SDRplay, SpyServer).
 
+Doar versiune binară: codul sursă nu este publicat.
+
 Este un plugin terț independent pentru SDR#. Nu este creat, certificat sau recomandat de Airspy.
 
 Versiunea în engleză: [README.md](README.md).
@@ -22,7 +24,7 @@ Ferestrele pluginului, desenate de plugin însuși cu date de exemplu (fără se
 
 - La fiecare 100 ms pluginul citește spectrul afișat de SDR# (`GetSpectrumSnapshot`, aceleași date ca waterfall-ul, 4096 de puncte pe banda utilizabilă).
 - Zgomotul de fond este nivelul median al acelui spectru. Pentru fiecare frecvență urmărită, pluginul ia cel mai înalt punct pe ±6,25 kHz (un canal de 12,5 kHz) și îl compară cu zgomotul. O frecvență al cărei nivel e cu cel puțin **Detection Threshold** dB peste zgomot are semnal.
-- VFO-ul merge pe prima frecvență cu semnal și **rămâne acolo cât are semnal**. Când semnalul de pe ea se termină, pluginul așteaptă **Hold Time**; dacă frecvența e tot liniștită și alta are semnal, VFO-ul trece pe cea mai puternică dintre ele. Dacă niciuna nu are semnal, VFO-ul rămâne unde e.
+- VFO-ul merge pe prima frecvență cu semnal și **rămâne acolo cât are semnal**. Când semnalul de pe ea se termină, pluginul așteaptă **Hold Time**; dacă frecvența e tot liniștită și alta are semnal, VFO-ul trece pe cea mai puternică dintre ele. Dacă niciuna nu are semnal, VFO-ul rămâne unde e. Dacă pui VFO-ul cu mâna pe o frecvență urmărită care are semnal, acea transmisie e cea selectată și VFO-ul nu trece pe una mai puternică cât ține ea.
 - Se pot urmări doar frecvențele din banda afișată. Una din afara ei apare ca „Out of band".
 - Se detectează doar nivelul semnalului. Pluginul nu se uită la mod, modulație sau conținutul transmisiei.
 

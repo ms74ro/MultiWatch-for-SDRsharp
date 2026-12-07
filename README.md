@@ -2,6 +2,8 @@
 
 A plugin for SDR# that watches several frequencies at once on the spectrum and waterfall SDR# already shows, and moves the VFO to the one that has a transmission. It works with any SDR# source whose displayed band contains the watched frequencies (Airspy, RTL-SDR, SDRplay, SpyServer).
 
+Binary release only: the source code is not published.
+
 This is an independent third-party plugin for SDR#. It is not made, certified or endorsed by Airspy.
 
 Romanian version: [README.ro.md](README.ro.md).
@@ -22,7 +24,7 @@ The plugin's own windows, drawn by the plugin itself with sample data (no live s
 
 - Every 100 ms the plugin reads the spectrum SDR# displays (`GetSpectrumSnapshot`, the same data as the waterfall, 4096 points across the usable band).
 - The noise floor is the median level of that spectrum. For each watched frequency the plugin takes the highest point within ±6.25 kHz (a 12.5 kHz channel) and compares it with the noise floor. A frequency whose level is at least **Detection Threshold** dB above the noise floor has a signal.
-- The VFO moves to the first frequency with a signal and **stays there while it has a signal**. When the signal on it ends, the plugin waits **Hold Time**; if the frequency is still silent and another one has a signal, the VFO moves to the strongest of those. If none has a signal, the VFO stays where it is.
+- The VFO moves to the first frequency with a signal and **stays there while it has a signal**. When the signal on it ends, the plugin waits **Hold Time**; if the frequency is still silent and another one has a signal, the VFO moves to the strongest of those. If none has a signal, the VFO stays where it is. If you put the VFO by hand on a watched frequency that has a signal, that transmission is the selected one and the VFO does not move to a stronger one while it lasts.
 - Only the frequencies inside the displayed band can be watched. One outside it is shown as "Out of band".
 - Only the signal level is detected. The plugin does not look at the mode, the modulation or the content of the transmission.
 

@@ -2,6 +2,12 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.23.0
+
+- When the VFO is put by hand on a watched frequency that has a signal, that transmission is the selected one and the VFO does not go to the strongest signal while it lasts (and during the hold time after it).
+- Window layout: the **Reset** button is on the line of the **Hold Time** slider, aligned with the **Current** buttons; the **Detection Threshold** and **Hold Time** names and values are closer to their sliders, which have the same length; the **-** and **+** buttons of the **Ignore** list line up with the **Current** buttons.
+- The README says that this is a binary release only.
+
 ## 1.22.0
 
 - New **Ignore** list for Auto watch (one list for each of VHF, UHF and Airband, saved): an editable box under Interval with **-** and **+** buttons. Click **+** to add the frequency SDR# is tuned to (the one selected in the spectrum, rounded to the step), or type a new one (MHz) and click **+** (or press Enter); pick one in the list (or type it) and click **-** to remove it. A signal within half a step (12.5 kHz on Airband, 3.125 kHz on VHF and UHF) of an ignored frequency is not watched. The list is disabled while Auto watch is not ticked.
