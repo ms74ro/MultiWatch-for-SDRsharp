@@ -88,13 +88,11 @@ The settings are saved in `SDRSharp.config` under `plugin.multiwatch.*` when SDR
   - the bold, sorted list and the scrolling of the status window.
 - The two sliders that were missing before 1.3.0 are displayed now (seen in a screenshot).
 
-## Building
+## Installation
 
-1. Install the **.NET 10 SDK (x64)**. `dotnet --list-sdks` must show a `10.x` line.
-2. **SDR# test install:** extract https://airspy.com/downloads/sdrsharp-x64-next.zip into `sdrsharp\` in this folder.
-3. In the `MultiWatch` folder run `dotnet build -c Release`. The build deploys the plugin to `sdrsharp\Plugins\SDRSharp.MultiWatch\`.
-
-To install it into another SDR#, close SDR# and copy `SDRSharp.MultiWatch.dll` from `bin\Release\net10.0-windows\` into a new folder such as `Plugins\SDRSharp.MultiWatch\` in that installation. The `.pdb` and `.deps.json` files next to it are not needed to run the plugin (the `.pdb` holds debug symbols and gives line numbers in error traces).
+1. Close SDR#.
+2. Extract the zip of the latest release and copy the `ms74ro.MultiWatch` folder into the `Plugins` folder of your SDR# installation (only `SDRSharp.MultiWatch.dll` is needed to run the plugin).
+3. Start SDR#: the plugin is in the **Plugins** menu as **Multi-Watch**. Tick **Enabled** in its window to start watching.
 
 ## Legal notice
 

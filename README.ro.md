@@ -88,13 +88,11 @@ Reglajele se salvează în `SDRSharp.config`, sub `plugin.multiwatch.*`, când s
   - lista sortată cu bold și scroll-ul ferestrei de status.
 - Cele două slidere care lipseau înainte de 1.3.0 se afișează acum (văzut într-o captură).
 
-## Compilare
+## Instalare
 
-1. Instalează **.NET 10 SDK (x64)**. `dotnet --list-sdks` trebuie să arate o linie `10.x`.
-2. **Instalarea SDR# de test:** extrage https://airspy.com/downloads/sdrsharp-x64-next.zip în `sdrsharp\` din acest folder.
-3. În folderul `MultiWatch` rulează `dotnet build -c Release`. Build-ul copiază pluginul în `sdrsharp\Plugins\SDRSharp.MultiWatch\`.
-
-Pentru a-l instala în alt SDR#, închide SDR# și copiază `SDRSharp.MultiWatch.dll` din `bin\Release\net10.0-windows\` într-un folder nou, de exemplu `Plugins\SDRSharp.MultiWatch\` din acea instalare. Fișierele `.pdb` și `.deps.json` de lângă el nu sunt necesare pentru rulare (`.pdb` conține simbolurile de depanare și dă numere de linie în erori).
+1. Închide SDR#.
+2. Extrage arhiva ultimei versiuni și copiază folderul `ms74ro.MultiWatch` în folderul `Plugins` al instalării tale SDR# (pentru rulare e nevoie doar de `SDRSharp.MultiWatch.dll`).
+3. Pornește SDR#: pluginul e în meniul **Plugins**, ca **Multi-Watch**. Bifează **Enabled** în fereastra lui ca să înceapă urmărirea.
 
 ## Notă legală
 
