@@ -2,6 +2,14 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.24.0
+
+- The plugin window opens the first time at the size of its content, not as a very small window.
+- Selecting a group sets the mode (AM for Airband, NFM for the others) after the VFO has moved to the group. Before, going UHF -> Airband -> UHF left the 70cm band in AM in SDR#'s Band Plan (`BandPlan.xml`) and SDR# started in AM.
+- The **Multi-Watch Listening** window no longer shows a delay (about 2 seconds with the 40 CB channels) when it fills.
+- The **Current** buttons are narrower and the frequency boxes one character wider.
+- New **Auto gain (optimization, experimental)** tick box (off by default; only with the Airspy as the SDR# source, in its Sensitive or Linear gain mode, or the RTL-SDR with Tuner AGC off): while a transmission is listened to, the receiver gain is lowered when the receiver is overloaded by the signal (its surroundings are raised over the noise floor) and raised a little when the signal is detected but keeps dropping out; your gain setting comes back when no frequency has had a signal for the hold time, when the box is unticked, the plugin disabled or SDR# closed.
+
 ## 1.23.0
 
 - When the VFO is put by hand on a watched frequency that has a signal, that transmission is the selected one and the VFO does not go to the strongest signal while it lasts (and during the hold time after it).
