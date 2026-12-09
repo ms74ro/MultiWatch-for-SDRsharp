@@ -2,6 +2,12 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.25.8
+
+- **Auto gain**: the receiver gain is now lowered only when the signal overloads the receiver (its surroundings, 20 - 60 kHz on each side, are 7 dB or more over the noise floor while the signal is at least 40 dB over it, or the peak is above -10 dBFS). A strong signal with clean surroundings is left alone. While it works, the **Multi-Watch Listening** window shows a line such as `Auto gain: 9 (-3)`: the gain now and its change from your setting.
+- **Ignore** (Auto watch): a whole interval can be ignored, typed as `433.05-434.79` (MHz) and added with **+**, removed with **-**, for example for the IoT devices on 433 or 868 MHz. The empty box shows how many entries are ignored in the group (`n ignored`); the text goes away when you click in the box.
+- **M1 to M4**: four small buttons next to the **Detection Threshold** slider remember the **Detection Threshold** and **Hold Time** together. Right click saves the settings now set, a click brings them back, Shift + right click empties the memory. Saved on exit.
+
 ## 1.24.0
 
 - The plugin window opens the first time at the size of its content, not as a very small window.
