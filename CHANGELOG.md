@@ -2,6 +2,10 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.25.9
+
+- The **M1 to M4** buttons have a smaller caption, together they are as big as the **Reset** button and they are aligned to the right like the other buttons.
+
 ## 1.25.8
 
 - **Auto gain**: the receiver gain is now lowered only when the signal overloads the receiver (its surroundings, 20 - 60 kHz on each side, are 7 dB or more over the noise floor while the signal is at least 40 dB over it, or the peak is above -10 dBFS). A strong signal with clean surroundings is left alone. While it works, the **Multi-Watch Listening** window shows a line such as `Auto gain: 9 (-3)`: the gain now and its change from your setting.
