@@ -2,6 +2,13 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.26.4
+
+- New group **dPMR446**: the 32 channels, 446.003125 to 446.196875 MHz in 6.25 kHz steps. At the first start channels 1, 3, 11, 16, 17, 22, 28 and 30 are ticked. The plugin only finds the signal and tunes to it; it does not decode dPMR.
+- Selecting a group also sets the filter bandwidth: 6.25 kHz for dPMR446, 10 kHz for CB and Airband, 12.5 kHz for PMR446, FRS/GMRS, VHF and UHF.
+- The word "experimental" is removed from the names of **Auto watch** and **Auto gain**.
+- The settings are saved in `SDRSharp.config` under `plugin.ms74ro.multiwatch.*` (before: `plugin.multiwatch.*`); the settings saved by an earlier version are taken over.
+
 ## 1.25.9
 
 - The **M1 to M4** buttons have a smaller caption, together they are as big as the **Reset** button and they are aligned to the right like the other buttons.
