@@ -2,6 +2,10 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.27.0
+
+- CB, FRS/GMRS and dPMR446: when all the channels are unticked, they stay unticked after SDR# is restarted (before: the default channels came back).
+
 ## 1.26.4
 
 - New group **dPMR446**: the 32 channels, 446.003125 to 446.196875 MHz in 6.25 kHz steps. At the first start channels 1, 3, 11, 16, 17, 22, 28 and 30 are ticked. The plugin only finds the signal and tunes to it; it does not decode dPMR.
