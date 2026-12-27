@@ -2,6 +2,10 @@
 
 Changes since the first public release (1.17.0).
 
+## 1.28.1
+
+- **Auto gain**: your gain setting comes back when SDR# is stopped or closed while the gain is changed (before: the changed value stayed).
+
 ## 1.27.0
 
 - CB, FRS/GMRS and dPMR446: when all the channels are unticked, they stay unticked after SDR# is restarted (before: the default channels came back).
